@@ -37,7 +37,7 @@ public void setTakipNumarasi (String takipNumarasi) {
 	
 	if (takipNumarasi== null || takipNumarasi.trim().isEmpty()) {
 		
-		throw new IllegalArgumentException("Takip Nuamrası Bos OLamaz");
+		throw new IllegalArgumentException("Takip numarasi bos olamaz!");
 	
 	}
 	this.takipNumarasi = takipNumarasi.trim();

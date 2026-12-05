@@ -6,8 +6,8 @@ import java.util.Scanner;
 
 public class KimlikDogrulama {
 
-    private final String kayitliKullaniciAdi = "admin";
-    private final String kayitliSifre = "1234";
+   private static final String KAYITLI_KULLANICI_ADI = "admin";
+    private static final String KAYITLI_SIFRE = "1234";
     private static final int MAKSIMUM_DENEME = 3;
 
    
@@ -22,8 +22,7 @@ public class KimlikDogrulama {
 
             System.out.print("Sifre         : ");
             String girilenSifre = scanner.nextLine().trim();
-
-            if (kayitliKullaniciAdi.equals(girilenKullanici) && kayitliSifre.equals(girilenSifre)) {
+            if (KAYITLI_KULLANICI_ADI.equals(girilenKullanici) && KAYITLI_SIFRE.equals(girilenSifre)) {
                 System.out.println("\nGiris basarili! Hos geldiniz, " + girilenKullanici + ".\n");
                 return true;
             } else {

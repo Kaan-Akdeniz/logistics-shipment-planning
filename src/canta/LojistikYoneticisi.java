@@ -12,13 +12,17 @@ public class LojistikYoneticisi {
  private List<Sevkiyat> sevkiyatListesi = new ArrayList<>();
 
 
- public void sevkiyatEkle(Sevkiyat sevkiyat) {
-     if (sevkiyat == null) {
-         throw new IllegalArgumentException("Eklenecek sevkiyat nesnesi null olamaz!");
-     }
-     sevkiyatListesi.add(sevkiyat);
-     System.out.println("SISTEM -> Yeni sevkiyat kaydedildi: " + sevkiyat.getTakipNumarasi());
- }
+public void sevkiyatEkle(Sevkiyat sevkiyat) {
+        if (sevkiyat == null) {
+            throw new IllegalArgumentException("Eklenecek sevkiyat nesnesi null olamaz!");
+        }
+        if (takipNumarasinaGoreBul(sevkiyat.getTakipNumarasi()) != null) {
+            throw new IllegalArgumentException(
+                    "Bu takip numarasi zaten kayitli: " + sevkiyat.getTakipNumarasi());
+        }
+        sevkiyatListesi.add(sevkiyat);
+        System.out.println("SISTEM -> Yeni sevkiyat kaydedildi: " + sevkiyat.getTakipNumarasi());
+    }
 
  
  public void tumSevkiyatlariListele() {
